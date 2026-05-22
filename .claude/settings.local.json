@@ -1,0 +1,19 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm install *)",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:3000/login)",
+      "Bash(curl -s -o NUL -w \"%{http_code}\" http://localhost:3000/rota-inexistente)",
+      "Bash(ls \"C:\\\\Users\\\\igor-\\\\.claude\\\\projects\\\\d--PROJETOS-2026-projeto-medschedule\\\\memory\" 2>NUL && echo \"---\" && cat \"C:\\\\Users\\\\igor-\\\\.claude\\\\projects\\\\d--PROJETOS-2026-projeto-medschedule\\\\memory\\\\MEMORY.md\" 2>NUL || echo \"no MEMORY.md\")",
+      "Read(//c/Users/igor-/.claude/projects/d--PROJETOS-2026-projeto-medschedule/**)",
+      "mcp__claude_ai_Supabase__list_projects",
+      "mcp__claude_ai_Supabase__get_project",
+      "mcp__claude_ai_Supabase__list_tables",
+      "Bash(curl -s -o NUL -w \"env-project \\(nxuyizkyaxpqcxmtbkpa\\) reachable: HTTP %{http_code}\\\\n\" \"https://nxuyizkyaxpqcxmtbkpa.supabase.co/auth/v1/health\" --max-time 10)",
+      "Bash(curl -s '__TRACKED_VAR__/rest/v1/__TRACKED_VAR__?select=*&limit=2' -H 'apikey: __TRACKED_VAR__' -H 'Authorization: Bearer __TRACKED_VAR__' --max-time 12)",
+      "Bash(curl -s https://nxuyizkyaxpqcxmtbkpa.supabase.co/auth/v1/settings -H 'apikey: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Im54dXlpemt5YXhwcWN4bXRia3BhIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk0MzcxMzMsImV4cCI6MjA5NTAxMzEzM30.e3P9HqWWMaNNwyQDz1W4zHLRz6GijnUB5zFyVIdOIBo' --max-time 12)",
+      "Bash(node -e \"console.log\\(require\\('@supabase/supabase-js/package.json'\\).version\\)\")"
+    ]
+  }
+}

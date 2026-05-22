@@ -1,26 +1,128 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+/* ===================================================================
+   MedSchedule — Design Tokens
+   Paleta vinda do Design System:
+   Primary #6366F1 · Secondary #4F46E5 · Tertiary #B95F00 · Neutral #777680
+   Tipografia: Inter
+=================================================================== */
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Marca */
+  --color-primary: #6366f1;
+  --color-primary-50: #eef0ff;
+  --color-primary-100: #e0e2ff;
+  --color-primary-600: #4f46e5;
+  --color-primary-700: #4338ca;
+  --color-secondary: #4f46e5;
+  --color-tertiary: #b95f00;
+  --color-tertiary-50: #fdf3e7;
+  --color-tertiary-100: #fbe6cc;
+
+  /* Neutros */
+  --color-neutral-soft: #777680;
+  --color-ink: #1f2030;
+  --color-muted: #6b6a78;
+
+  /* Superfícies */
+  --color-canvas: #f6f5fb;
+  --color-surface: #ffffff;
+  --color-line: #ecebf3;
+
+  /* Sidebar (dark) */
+  --color-sidebar: #14122a;
+  --color-sidebar-soft: #1d1b38;
+  --color-sidebar-line: #2a2748;
+  --color-sidebar-text: #ffffff;
+  --color-sidebar-muted: #9b99b8;
+
+  /* Status */
+  --color-status-agendado: #6b7280;
+  --color-status-confirmado: #15a34a;
+  --color-status-aguardando: #b95f00;
+  --color-status-atendimento: #6366f1;
+  --color-status-realizado: #2563eb;
+  --color-status-cancelado: #dc2626;
+
+  --radius-card: 16px;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+* {
+  box-sizing: border-box;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html,
+body {
+  height: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar discreta — visual SaaS */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #d6d4e4;
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #bdbad0;
+  background-clip: content-box;
+}
+
+/* Animações */
+@keyframes ms-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ms-pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@keyframes ms-slide-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+.ms-fade {
+  animation: ms-fade 0.18s ease-out;
+}
+.ms-pop {
+  animation: ms-pop 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.ms-slide-in {
+  animation: ms-slide-in 0.26s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+input,
+textarea,
+select,
+button {
+  font-family: inherit;
 }
